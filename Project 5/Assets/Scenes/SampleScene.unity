@@ -304,6 +304,7 @@ GameObject:
   - component: {fileID: 505486844}
   - component: {fileID: 505486843}
   - component: {fileID: 505486842}
+  - component: {fileID: 505486845}
   m_Layer: 0
   m_Name: LeftDoorTrigger
   m_TagString: Untagged
@@ -404,6 +405,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 505486840}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &505486845
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 505486840}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc5ecb1ee8017a443baf0bd2bf2fdf95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DoorTrigger
+  isLeftDoor: 1
+  manager: {fileID: 1199893371}
 --- !u!4 &662226310 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1763585945028871299, guid: 4c1f2f4df72ed4f47985c224351bad08, type: 3}
@@ -538,6 +553,7 @@ GameObject:
   - component: {fileID: 1017448997}
   - component: {fileID: 1017448996}
   - component: {fileID: 1017448995}
+  - component: {fileID: 1017448998}
   m_Layer: 0
   m_Name: RightDoorTrigger
   m_TagString: Untagged
@@ -638,6 +654,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1017448993}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1017448998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1017448993}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc5ecb1ee8017a443baf0bd2bf2fdf95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DoorTrigger
+  isLeftDoor: 0
+  manager: {fileID: 1199893371}
 --- !u!1 &1199893370
 GameObject:
   m_ObjectHideFlags: 0
@@ -674,6 +704,9 @@ MonoBehaviour:
   anomalyChance: 0.5
   anomalyActive: 0
   forceNormal: 1
+  correctCount: 0
+  winAmount: 8
+  startPoint: {fileID: 1413565371}
 --- !u!4 &1199893372
 Transform:
   m_ObjectHideFlags: 0
@@ -1529,7 +1562,7 @@ SceneRoots:
   - {fileID: 185033055}
   - {fileID: 286714887}
   - {fileID: 2239242534828242855}
-  - {fileID: 2618820009246216661}
   - {fileID: 8427198616156015244}
+  - {fileID: 2618820009246216661}
   - {fileID: 1746707920}
   - {fileID: 1199893372}
