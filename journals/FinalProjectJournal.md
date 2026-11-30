@@ -8,3 +8,18 @@ I think that instead of turning back, I will just have two doors at the end of t
 
 Planning on using procedural generation, I do not want it to all be hand placed because every attempt is the same. If the player memorizes it then there is no fun.
 
+I ended up not using procedural genration. It is something I am unfamiliar with and figured out a way I could adjust and pivot. It also would not necessarily improve gameplay.
+
+The player only needs to notice that something is different. Exit 8, my inspiration, does not generate its hallways either.
+
+I'll build one hallway by hand and make the anomalies random. Every anomaly will be its own object that is switched off by default. Each round the game randomly decides whether to turn one on or not.
+
+This way, the hallway is different every time so the player can't memorize it and I only have to build the hallway once.
+
+I started with the layout of one long hallway with a left and right hallway for the two doors. No props yet but trying to figure out the logic I want to use. I added placeholder anomalies to test it out and with an AnomalyManager script that turns every anomaly off at the start of each round and currently rolls a 50% chance at an anomaly appearing. The first round is always normal so the player can see what the base hallway is like. I added invisible trigger boxes in front of each door so that when the player walks into the door, deciding if there was an anomaly or not, then teleports back to the start point at the start of the hallway without seeing the teleport happen thanks to the black canvas that fades in and out when the players triggers the box. They will also be indicated if they were correct or not with the score counter.
+
+I encountered an issue when making the black fade canvas where the screen was not turning black, I realized that the alpha was set to 0, making the canvas invisible no matter what colour was selected. I also had an error with the function name Reset because it clashed with a built-in Unity function so I renamed it HandleAnswer.
+
+Next I need to keep working to the round counter on screen and fix an issue where the player can trigger a door twice during the fade, and a win ending after 8 correct answers in a row.
+
+When this logic is done, I will replace the cubes with real props and anomalies as well as touch up the atmosphere with lighting and possibly fog, which I tried in my last project and really enjoyed the effect it had on the game as the way it was made, when you walked forward you could see more clearly and I think that could make for a good challenge in my project.
