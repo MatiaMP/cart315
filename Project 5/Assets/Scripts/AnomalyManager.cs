@@ -1,5 +1,7 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using TMPro;
 
 public class AnomalyManager : MonoBehaviour
 {
@@ -19,8 +21,15 @@ public class AnomalyManager : MonoBehaviour
 
     public CanvasGroup fadeCanvas;
 
+    public TMP_Text counterText;
+
+    public GameObject winText;
+
+    bool isBusy = false;
+
     void Start()
     {
+        UpdateCounter();
         StartRound();
     }
 
@@ -51,6 +60,9 @@ public class AnomalyManager : MonoBehaviour
 
     public void CheckAnswer(bool choseLeft)
     {
+        if (isBusy) return;
+        
+        isBusy = true;
         StartCoroutine(HandleAnswer(choseLeft));
     }
 
@@ -78,9 +90,16 @@ public class AnomalyManager : MonoBehaviour
             Debug.Log("Wrong! Count reset to 0");
         }
 
+        UpdateCounter();
+        
         if (correctCount >= winAmount)
         {
-            Debug.Log("You win!");
+            winText.SetActive(true);
+            Time.timeScale = 0;
+            yield return new WaitForSecondsRealtime(5f);
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            yield break;
         }
 
         TeleportPlayer();
@@ -95,8 +114,14 @@ public class AnomalyManager : MonoBehaviour
         }
 
         fadeCanvas.alpha = 0f;
+        
+        isBusy = false;
     }
 
+    void UpdateCounter()
+    {
+        counterText.text = "Progress " + correctCount + "/" + winAmount;
+    }
     void TeleportPlayer()
     {
         GameObject player = GameObject.FindWithTag("Player");
