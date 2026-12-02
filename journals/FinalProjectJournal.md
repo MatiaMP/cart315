@@ -23,3 +23,5 @@ I encountered an issue when making the black fade canvas where the screen was no
 Next I need to keep working to the round counter on screen and fix an issue where the player can trigger a door twice during the fade, and a win ending after 8 correct answers in a row.
 
 When this logic is done, I will replace the cubes with real props and anomalies as well as touch up the atmosphere with lighting and possibly fog, which I tried in my last project and really enjoyed the effect it had on the game as the way it was made, when you walked forward you could see more clearly and I think that could make for a good challenge in my project.
+
+I now only need to add props that I will put into the hallway, most will basically be to build the template hallway, some will be the set anomalies. And the reset of changes that need to be made are some visual changes such as the ending screen, the round score indicator as well as actual graphical changes within the game, there is no ceiling as of now, the hallway might be a little cramped with the props so I may need to make it bigger, add some sort of atmospheric effect with lighting and/or fog. 
