@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 using TMPro;
 
 public class AnomalyManager : MonoBehaviour
@@ -22,15 +23,48 @@ public class AnomalyManager : MonoBehaviour
     public CanvasGroup fadeCanvas;
 
     public TMP_Text counterText;
-
-    public GameObject winText;
+    
+    public GameObject startPanel;
+    public GameObject endPanel;
+    public TMP_Text endStatsText;
 
     bool isBusy = false;
+    
+    int mistakes = 0; 
+    float startTime; 
+    bool waitingToStart = false; 
+    static bool hasSeenStart = false;
 
     void Start()
     {
+        endPanel.SetActive(false);
         UpdateCounter();
         StartRound();
+
+        if (!hasSeenStart)
+        {
+            startPanel.SetActive(true);
+            Time.timeScale = 0f;
+            waitingToStart = true;
+        }
+        else
+        {
+            startPanel.SetActive(false);
+            startTime = Time.time;
+        }
+        
+    }
+
+    void Update()
+    {
+        if (waitingToStart && Keyboard.current.spaceKey.wasPressedThisFrame)
+        {
+            waitingToStart = false;
+            hasSeenStart = true;
+            startPanel.SetActive(false);
+            Time.timeScale = 1f;
+            startTime = Time.time;
+        }
     }
 
     public void StartRound()
@@ -60,7 +94,7 @@ public class AnomalyManager : MonoBehaviour
 
     public void CheckAnswer(bool choseLeft)
     {
-        if (isBusy) return;
+        if (isBusy || waitingToStart) return;
         
         isBusy = true;
         StartCoroutine(HandleAnswer(choseLeft));
@@ -86,6 +120,7 @@ public class AnomalyManager : MonoBehaviour
         else
         {
             correctCount = 0;
+            mistakes++;
             forceNormal = true;
             Debug.Log("Wrong! Count reset to 0");
         }
@@ -94,9 +129,21 @@ public class AnomalyManager : MonoBehaviour
         
         if (correctCount >= winAmount)
         {
-            winText.SetActive(true);
-            Time.timeScale = 0;
-            yield return new WaitForSecondsRealtime(5f);
+            float elapsed = Time.time - startTime;
+            int minutes = (int)(elapsed / 60f);
+            int seconds = (int)(elapsed % 60f);
+            
+            endStatsText.text = "Time: " + minutes + ":" + seconds.ToString("00") 
+                                + "\nMistakes: " + mistakes;
+            
+            endPanel.SetActive(true); 
+            Time.timeScale = 0f; 
+            
+            while (!Keyboard.current.spaceKey.wasPressedThisFrame)
+            {
+                yield return null;
+            }
+            
             Time.timeScale = 1f;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
             yield break;
@@ -120,7 +167,8 @@ public class AnomalyManager : MonoBehaviour
 
     void UpdateCounter()
     {
-        counterText.text = "Progress " + correctCount + "/" + winAmount;
+        counterText.text = "Progress " + correctCount + "/" + winAmount
+                           + "     Mistakes: " + mistakes;
     }
     void TeleportPlayer()
     {
