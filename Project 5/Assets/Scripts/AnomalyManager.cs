@@ -27,6 +27,10 @@ public class AnomalyManager : MonoBehaviour
     public GameObject startPanel;
     public GameObject endPanel;
     public TMP_Text endStatsText;
+    
+    public float roundTime = 10f;
+    float timeLeft;
+    public TMP_Text timerText; 
 
     bool isBusy = false;
     
@@ -57,13 +61,26 @@ public class AnomalyManager : MonoBehaviour
 
     void Update()
     {
-        if (waitingToStart && Keyboard.current.spaceKey.wasPressedThisFrame)
+        if (waitingToStart && Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             waitingToStart = false;
             hasSeenStart = true;
             startPanel.SetActive(false);
             Time.timeScale = 1f;
             startTime = Time.time;
+        }
+
+        if (!waitingToStart && !isBusy)
+        {
+            timeLeft -= Time.deltaTime;
+
+            if (timerText != null)
+                timerText.text = Mathf.CeilToInt(Mathf.Max(timeLeft, 0)).ToString();
+
+            if (timeLeft <= 0f)
+            {
+                CheckAnswer(!anomalyActive);
+            }
         }
     }
 
@@ -90,6 +107,8 @@ public class AnomalyManager : MonoBehaviour
             int pick = Random.Range(0, anomalies.Length);
             anomalies[pick].SetActive(true);
         }
+        
+        timeLeft = roundTime;
     }
 
     public void CheckAnswer(bool choseLeft)
